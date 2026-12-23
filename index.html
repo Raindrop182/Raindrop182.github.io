@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign featured = site.projects | where: "featured", true | sort: "order" %}
+<section class="about">
+  <img class="portrait" src="{{ site.portrait | relative_url }}" alt="{{ site.title }}">
+  <div class="words">
+    <p>Hello there! I'm Raine, a computer science and engineering student at the Massachusetts Institute of Technology.</p>
+    <p>I always love to learn new things, and I'm super excited about applying my engineering and physics experience to build cool projects.</p>
+    <p>My current interests are computer vision, robotics, and hardware-software integration.</p>
+    <p class="links">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="{{ site.github }}">GitHub</a>
+      <a href="{{ site.linkedin }}">LinkedIn</a>
+      <a href="{{ site.resume }}">Resume</a>
+    </p>
+  </div>
+</section>
+
+<section class="gallery" aria-roledescription="carousel" aria-label="Featured projects" data-seconds="{{ site.gallery_seconds }}">
+  <h2>Featured projects</h2>
+  <div class="stage">
+    {% for p in featured %}<div class="panel{% if p.image or p.video %} photo{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ p.title | escape }}">
+      <div class="media">{% include media.html p=p %}</div>
+      <div class="cap"><h3><a href="{{ p.url | relative_url }}" draggable="false">{{ p.title }}</a></h3><p>{{ p.summary }}</p></div>
+      <span class="side" aria-hidden="true">{{ p.short }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="rail">
+    <a class="all" href="{{ '/projects/' | relative_url }}">See all projects</a>
+    <div class="keys">
+      <button type="button" data-do="prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-do="play" aria-label="Pause the gallery"><svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+      <button type="button" data-do="next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>

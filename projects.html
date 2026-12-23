@@ -1,0 +1,19 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+summary: All of my projects.
+---
+{% assign all = site.projects | sort: "order" %}
+<section class="index">
+  <h1>Projects</h1>
+  <ul>
+    {% for p in all %}<li><a href="{{ p.url | relative_url }}">
+      <div class="thumb"{% if p.video %} data-autoplay{% endif %}>{% if p.video %}<video class="{% if p.whole %}whole{% else %}fill{% endif %}" src="{{ p.video | relative_url }}{% unless p.image %}#t=0.1{% endunless %}" {% if p.image %}poster="{{ p.image | relative_url }}"{% endif %} muted loop playsinline preload="auto"></video>{% elsif p.image %}<img class="{% if p.whole %}whole{% else %}fill{% endif %}" src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}</div>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.where }}</p>
+      {% if p.when %}<p>{{ p.when }}</p>{% endif %}
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>

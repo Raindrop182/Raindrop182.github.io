@@ -1,0 +1,21 @@
+title: Raine Wen
+description: Raine Wen's portfolio website
+email: raine@mit.edu
+github: https://github.com/Raindrop182
+linkedin: https://linkedin.com/in/raine-wen
+portrait: assets/media/IMG_20261009_182520~2.jpg
+resume: https://drive.google.com/file/d/1_p8ZqpvgiskoJOj2nOGO_4fou0iqPbxH/view?usp=sharing
+gallery_seconds: 7
+
+url: https://raindrop182.github.io
+baseurl: ""
+
+markdown: kramdown
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+exclude: [README.md, Gemfile, Gemfile.lock]
