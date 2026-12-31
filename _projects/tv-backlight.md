@@ -46,7 +46,7 @@ Clearly, my breadboard full of easily dislodged jumper wires wasn't going to cut
 
 Now that my backlight was secure and complete, I could finally sit back, relax, and enjoy some movies.
 
-//placeholder for clip of a movie!
+<video src="/assets/media/backlight_movie.mp4" autoplay muted loop playsinline preload="auto"></video>
 
  [GitHub code](https://github.com/Raindrop182/Monitor-Synced-LED-Backlights/)
 
